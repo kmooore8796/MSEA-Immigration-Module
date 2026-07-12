@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSEA Immigration Guidance Module</title>
+<style>
+:root{
+  --navy:#1B3A6B;--navy-d:#11264A;--navy-l:#2A4D85;
+  --gold:#C8922A;--gold-l:#F2DFB8;--gold-d:#A87820;
+  --teal:#1A7F8E;--teal-l:#E1F4F6;
+  --green:#2E7D32;--green-l:#E8F5E9;
+  --red:#B71C1C;--red-l:#FDEAEA;
+  --amber:#854F0B;--amber-l:#FAEEDA;
+  --coral:#993C1D;--coral-l:#FAECE7;
+  --purple:#534AB7;--purple-l:#EEEDFE;
+  --pink:#993556;--pink-l:#FBEAF0;
+  --ink:#1A1A1A;--ink-s:#444;--ink-f:#717171;
+  --paper:#F7F8FA;--line:#DEE3EA;--white:#fff;
+  --r:10px;--rs:6px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em;}
+p{margin:0 0 .9em;}p:last-child{margin:0;}
+button{font-family:inherit;cursor:pointer;border:none;}
+ul{margin:.4em 0;padding-left:1.3em;}li{margin-bottom:.3em;}
+
+/* Shell */
+#app{display:flex;min-height:100vh;}
+#sidebar{width:250px;flex-shrink:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;}
+#topbar{background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;}
+#content{flex:1;padding:28px 32px;max-width:960px;width:100%;margin:0 auto;}
+footer{padding:16px 32px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-f);text-align:center;}
+
+/* Sidebar */
+.brand{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brand-tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.brand-name{font-size:14px;font-weight:600;line-height:1.3;}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);padding:16px 16px 6px;font-weight:700;}
+.navlist{list-style:none;margin:0;padding:0 8px;}
+.navitem{margin-bottom:2px;}
+.navbtn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:6px;background:transparent;color:rgba(255,255,255,.82);font-size:13px;font-weight:500;transition:background .12s;text-align:left;}
+.navbtn:hover{background:rgba(255,255,255,.08);color:#fff;}
+.navbtn.active{background:var(--gold);color:var(--navy-d);font-weight:700;}
+.navbtn .nnum{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;background:rgba(255,255,255,.15);color:#fff;}
+.navbtn.active .nnum{background:var(--navy-d);color:var(--gold);}
+.navbtn .nbadge{margin-left:auto;font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);}
+.navbtn .nbadge.done{background:var(--teal);color:#fff;}
+.subnav{list-style:none;margin:2px 0 4px 26px;padding:0;border-left:1px solid rgba(255,255,255,.12);}
+.subbtn{display:block;padding:5px 0 5px 10px;font-size:12px;color:rgba(255,255,255,.55);background:none;border:none;text-align:left;width:100%;font-family:inherit;cursor:pointer;}
+.subbtn:hover{color:#fff;}
+.subbtn.active{color:var(--gold);font-weight:600;}
+.subbtn.done{color:rgba(255,255,255,.75);}
+.sb-foot{margin-top:auto;padding:14px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:10.5px;color:rgba(255,255,255,.35);}
+
+/* Topbar */
+.bc{font-size:12px;color:var(--ink-f);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.bc b{color:var(--ink);font-weight:600;}
+.bc .s{color:var(--line);}
+.pill{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:20px;}
+.pill.full{background:var(--teal-l);color:var(--teal);}
+.pill.prev{background:#F1EFE8;color:#6B6A63;}
+.uchip{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-s);}
+.av{width:28px;height:28px;border-radius:50%;background:var(--gold-l);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.mtog{display:none;background:none;border:none;font-size:20px;color:var(--navy);cursor:pointer;}
+@media(max-width:820px){#sidebar{position:fixed;left:-260px;z-index:50;transition:left .2s;}.sidebar-open #sidebar{left:0;}.mtog{display:block;}}
+
+/* Progress */
+.prog-wrap{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.prog-track{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--gold);border-radius:4px;transition:width .3s;}
+.prog-lbl{font-size:11px;color:var(--ink-f);white-space:nowrap;font-weight:600;}
+
+/* Step pills */
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:22px;}
+.spill{font-size:11px;padding:5px 10px;border-radius:20px;background:var(--paper);border:1px solid var(--line);color:var(--ink-f);font-weight:600;cursor:pointer;transition:all .12s;}
+.spill:hover{border-color:var(--navy);}
+.spill.done{background:var(--teal-l);color:var(--teal);border-color:#BEE0E5;}
+.spill.cur{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+/* Eyebrow / tag */
+.ey{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:5px;}
+.tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--navy);color:#fff;margin-bottom:12px;}
+.ptitle{font-size:22px;margin-bottom:5px;}
+.psub{color:var(--ink-s);font-size:14px;margin-bottom:22px;}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;}
+.card+.card{margin-top:14px;}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:var(--rs);border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink);transition:all .12s;cursor:pointer;}
+.btn:hover{border-color:var(--navy);background:var(--paper);}
+.btn-p{background:var(--navy);color:#fff;border-color:var(--navy);}
+.btn-p:hover{background:var(--navy-d);}
+.btn-g{background:var(--gold);color:#fff;border-color:var(--gold);}
+.btn-g:hover{background:var(--gold-d);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn-row{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap;}
+
+/* Module grid (home) */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:9px;cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.mcard:hover{box-shadow:0 4px 14px rgba(20,30,50,.1);transform:translateY(-1px);}
+.mc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.mc-ico{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.mc-stat{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;border-radius:20px;}
+.mc-stat.done{background:var(--teal-l);color:var(--teal);}
+.mc-stat.prog{background:var(--amber-l);color:var(--amber);}
+.mc-stat.new{background:var(--paper);color:var(--ink-f);border:1px solid var(--line);}
+.mc-title{font-size:14.5px;font-weight:700;}
+.mc-desc{font-size:12.5px;color:var(--ink-s);line-height:1.5;flex:1;}
+.mc-bar{height:4px;background:var(--paper);border-radius:4px;overflow:hidden;}
+.mc-bar-fill{height:100%;background:var(--teal);border-radius:4px;transition:width .3s;}
+
+/* Notice */
+.notice{display:flex;gap:10px;padding:12px 15px;border-radius:var(--rs);border:1px solid;font-size:13px;line-height:1.5;margin-bottom:18px;}
+.notice.info{background:var(--teal-l);border-color:#BEE0E5;color:#0E4A53;}
+.notice.warn{background:var(--amber-l);border-color:#E8C97A;color:#5A3500;}
+.notice.good{background:var(--green-l);border-color:#A5D6A7;color:#1B5E20;}
+.ni{flex-shrink:0;font-size:15px;}
+
+/* Role grid */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px;}
+@media(max-width:680px){.rgrid,.dgrid{grid-template-columns:1fr;}}
+.rcard{border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;}
+.rhead{padding:8px 13px;font-size:12px;font-weight:700;color:#fff;background:var(--teal);}
+.rbody{padding:11px 13px;font-size:12.5px;color:var(--ink-s);background:#fff;}
+
+/* Step list */
+.slist{display:flex;flex-direction:column;gap:0;}
+.sitem{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);}
+.sitem:last-child{border-bottom:none;}
+.snum{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.stitle{font-weight:700;font-size:13.5px;margin-bottom:2px;}
+.sdesc{font-size:13px;color:var(--ink-s);}
+
+/* Do / Don't */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.dcol{border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;}
+.dhead{padding:9px 14px;font-weight:700;font-size:13px;color:#fff;display:flex;align-items:center;gap:7px;}
+.dhead.do{background:var(--green);}
+.dhead.dont{background:var(--red);}
+.dbody{padding:12px 14px;background:#fff;}
+.dbody ul{font-size:12.8px;color:var(--ink-s);line-height:1.7;}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:var(--rs);margin-bottom:7px;overflow:hidden;}
+.fq{width:100%;text-align:left;padding:12px 15px;background:#fff;border:none;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;color:var(--navy);cursor:pointer;font-family:inherit;}
+.fq .ch{transition:transform .2s;color:var(--ink-f);font-size:11px;}
+.fq.open .ch{transform:rotate(180deg);}
+.fa{max-height:0;overflow:hidden;transition:max-height .25s ease;background:var(--paper);}
+.fa-in{padding:0 15px 13px;font-size:13px;color:var(--ink-s);}
+
+/* Scenario */
+.sbox{background:#FDF6EA;border:1px solid var(--gold-l);border-radius:var(--rs);padding:16px 18px;margin-bottom:18px;font-size:14px;}
+.sbox b{color:var(--navy);}
+
+/* Choices */
+.choice{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:var(--rs);background:#fff;font-size:13.5px;color:var(--ink);transition:all .12s;cursor:pointer;font-family:inherit;}
+.choice:hover:not(:disabled){border-color:var(--navy-l);background:var(--paper);}
+.choice:disabled{cursor:default;}
+.choice .lt{display:inline-flex;width:21px;height:21px;border-radius:50%;background:var(--paper);border:1px solid var(--line);align-items:center;justify-content:center;font-size:10.5px;font-weight:700;margin-right:9px;vertical-align:middle;}
+.choice.cor{background:var(--green-l);border-color:var(--green);}
+.choice.cor .lt{background:var(--green);color:#fff;border-color:var(--green);}
+.choice.inc{background:var(--red-l);border-color:var(--red);}
+.choice.inc .lt{background:var(--red);color:#fff;border-color:var(--red);}
+.choice.dim{opacity:.45;}
+
+/* Feedback */
+.fbpanel{margin-top:16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--line);animation:si .22s ease;}
+@keyframes si{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+.fbhead{padding:11px 16px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;}
+.fbhead.c{background:var(--green);color:#fff;}
+.fbhead.w{background:#B5572B;color:#fff;}
+.fbbody{padding:14px 16px;background:#fff;font-size:13px;color:var(--ink-s);}
+
+/* Poll */
+.poll-row{margin-bottom:15px;}
+.poll-q{font-size:13.5px;font-weight:600;margin-bottom:7px;}
+.poll-scale{display:flex;gap:5px;}
+.popt{flex:1;text-align:center;padding:7px 3px;border:1px solid var(--line);border-radius:var(--rs);font-size:10.5px;color:var(--ink-f);background:#fff;font-weight:600;cursor:pointer;font-family:inherit;transition:all .12s;}
+.popt:hover{border-color:var(--navy);}
+.popt.sel{background:var(--navy);color:#fff;border-color:var(--navy);}
+@media(max-width:600px){.poll-scale{flex-direction:column;}.popt{padding:8px;text-align:left;}}
+
+/* Myth/Fact */
+.mf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:600px){.mf-grid{grid-template-columns:1fr;}}
+.mf-card{border-radius:var(--rs);overflow:hidden;border:1px solid var(--line);}
+.mf-head{padding:8px 13px;font-weight:700;font-size:12px;color:#fff;}
+.mf-head.myth{background:var(--red);}
+.mf-head.fact{background:var(--green);}
+.mf-body{padding:12px 13px;font-size:12.8px;color:var(--ink-s);background:#fff;}
+
+/* Reflection */
+.rq{font-weight:600;font-size:13.5px;margin-bottom:7px;color:var(--navy);}
+textarea.ri{width:100%;min-height:60px;border:1px solid var(--line);border-radius:var(--rs);padding:9px 11px;font-family:inherit;font-size:13px;resize:vertical;background:var(--paper);}
+textarea.ri:focus{outline:none;border-color:var(--navy-l);background:#fff;}
+.cc{font-size:11px;color:var(--ink-f);text-align:right;margin-top:3px;}
+
+/* Knowledge check */
+.kci{border:1px solid var(--line);border-radius:var(--rs);padding:14px;margin-bottom:10px;background:#fff;}
+.kcq-num{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--teal-l);color:var(--teal);align-items:center;justify-content:center;font-size:10.5px;font-weight:700;margin-right:7px;vertical-align:middle;}
+.kcq{font-weight:600;font-size:13.5px;margin-bottom:9px;}
+.kco{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:5px;font-size:13px;cursor:pointer;}
+.kco:hover{background:var(--paper);}
+.kco input{accent-color:var(--navy);}
+.kcr{margin-top:8px;margin-left:27px;font-size:12px;font-weight:600;padding:7px 9px;border-radius:5px;display:none;}
+.kcr.show{display:block;}
+.kcr.r{background:var(--green-l);color:var(--green);}
+.kcr.w{background:var(--red-l);color:var(--red);}
+
+/* Score banner */
+.score{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:var(--rs);background:var(--navy);color:#fff;margin-bottom:18px;}
+.s-num{font-size:24px;font-weight:700;}
+.s-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.6);font-weight:700;}
+
+/* Job aids */
+.ja{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rs);margin-bottom:9px;background:#fff;}
+.ja-ico{width:36px;height:36px;border-radius:7px;background:var(--gold-l);color:#9A6A1B;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.ja-title{font-weight:700;font-size:13px;}
+.ja-desc{font-size:11.5px;color:var(--ink-f);}
+.ja-btn{margin-left:auto;flex-shrink:0;text-decoration:none;}
+
+/* Section divider screens */
+.sec-div{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center;padding:40px 0;}
+.sec-div h1{font-size:28px;margin-bottom:10px;}
+.sec-div .num{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.sec-div .desc{font-size:15px;color:var(--ink-s);margin-bottom:28px;max-width:600px;}
+.obj-list{list-style:none;padding:0;margin:0 0 28px;}
+.obj-list li{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:14px;}
+.obj-bullet{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar"></nav>
+  <div id="main">
+    <div id="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="mtog" onclick="document.body.classList.toggle('sidebar-open')">☰</button>
+        <div class="bc" id="bc"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="pill" id="ppill"></span>
+        <div class="uchip"><div class="av">KM</div><span style="font-size:13px;">Learner Preview</span></div>
+      </div>
+    </div>
+    <div id="content"></div>
+    <footer>MSEA Immigration Guidance Module · Full Interactive Prototype · For instructional design review</footer>
+  </div>
+</div>
+<script id="app-data">
+/* ============================================================
+   CONTENT DATA — all 5 sections
+   ============================================================ */
+const SECTIONS = [
+  {
+    id:1, key:"s1",
+    title:"Student Rights & Legal Protections",
+    short:"Student Rights",
+    color:"purple", bg:"#EEEDFE", fg:"#534AB7",
+    desc:"Student protections, confidentiality expectations, and myths vs. facts about immigrant student access to education.",
+    steps_label:"Overview · Objectives · Prior Knowledge · Roles · Myths & Facts · Steps · Scenarios · Reflection · Assessment · Summary",
+    hook:"Opening scenario: A student arrives visibly distressed and tells you quietly that her father was taken away this morning. She asks: \"Am I allowed to be here? Will they come here too?\" What do you say?",
+    objs:[
+      "Identify student rights and protections related to immigration status and educational access.",
+      "Recognize confidentiality expectations regarding immigration-related information and student records.",
+      "Distinguish between myths and facts regarding immigrant student access to education.",
+      "Demonstrate appropriate educator responses when students express immigration-related fears.",
+    ],
+    polls:[
+      "I understand students' rights to education regardless of immigration status.",
+      "I know what I am and am not allowed to ask students and families about immigration.",
+      "I feel confident responding to a student who discloses immigration-related fear.",
+    ],
+    roles:[
+      {role:"All Students", desc:"All students have the right to a public education regardless of immigration status. Schools cannot use immigration status to deny enrollment."},
+      {role:"All Educators", desc:"Do NOT ask students or families about immigration status. Provide reassurance. Refer emotional concerns to the school counselor."},
+      {role:"School Counselor", desc:"Primary support for students experiencing immigration-related fear or distress. Provide trauma-informed care and resource referrals."},
+      {role:"Front Office/Admin", desc:"Never require immigration documents for enrollment. Connect families to appropriate staff. Maintain strict confidentiality."},
+    ],
+    myths:[
+      {myth:"Schools can ask about a student's immigration status before enrolling them.", fact:"Schools cannot require immigration documents or use immigration status to deny enrollment. All students have the right to a public education."},
+      {myth:"Educators are required by law to report undocumented students.", fact:"Educators are NOT required to report immigration status, and doing so without legal obligation may violate student privacy protections."},
+      {myth:"Undocumented students are not entitled to the same protections as other students.", fact:"All students are entitled to the same protections, confidentiality, and safe school environment regardless of immigration status."},
+    ],
+    content_steps:[
+      {t:"Listen without judgment", d:"Allow the student to share at their own pace. Do not interrupt or minimize their concern."},
+      {t:"Reassure about school safety", d:"Remind the student that school is a safe place and their right to be there does not depend on immigration status."},
+      {t:"Maintain confidentiality", d:"Do not share information about the student's situation with others without a legitimate school need."},
+      {t:"Refer to counselor", d:"Connect the student with the school counselor for ongoing trauma-informed support."},
+      {t:"Document concerns", d:"Note the interaction and signs of distress through appropriate school channels — not informally."},
+      {t:"Follow up", d:"Check in with the student in the days following. Ensure ongoing support is in place."},
+    ],
+    faqs:[
+      {q:"Can a school ask about a student's immigration status?", a:"No. Schools cannot require immigration documents or use immigration status to deny enrollment. All students have the right to a public education regardless of status."},
+      {q:"What if a student is afraid to come to school?", a:"Reassure the student and family that school is a sensitive location considered safe from enforcement. Connect them with the school counselor and community resources."},
+      {q:"Am I required to report a student's immigration status?", a:"No. Educators are not required to report immigration status, and doing so without legal obligation may violate student privacy protections under FERPA."},
+    ],
+    scen1:{
+      title:"A student discloses fear at school",
+      vignette:"During morning homeroom, Maya approaches you quietly and says her uncle was arrested by immigration officers last night. She is crying and asks: \"Can they come to school and take me too? Should I go home?\" Several other students are nearby.",
+      question:"What is the BEST immediate response?",
+      choices:[
+        {l:"A", t:"Ask Maya to step into the hallway, listen calmly, reassure her that school is a safe place, and connect her with the school counselor.", cor:true},
+        {l:"B", t:"Tell Maya you don't know anything about immigration law and she should ask her parents.", cor:false, wf:"This dismisses the student's immediate emotional need. Educators are expected to provide basic reassurance and refer to support."},
+        {l:"C", t:"Tell the class not to worry and continue the lesson without addressing Maya's concern.", cor:false, wf:"Ignoring a student in visible distress fails to model a safe, supportive school culture and is not a trauma-informed response."},
+        {l:"D", t:"Contact the student's parents immediately to discuss the situation in front of the class.", cor:false, wf:"Discussing immigration concerns in front of others violates confidentiality and increases the student's distress and risk."},
+      ],
+      cf:"Educators should respond by providing calm reassurance that school is a safe, protected location, maintaining privacy, and connecting the student with school counseling support. Ask to speak privately → listen without judgment → reassure → refer to counselor.",
+    },
+    scen2:{
+      title:"A colleague asks about a student's immigration status",
+      vignette:"After school, a fellow teacher says: \"I heard that two of your students are undocumented. I just want to know so I can be careful about what I say in class.\" She seems well-intentioned but is asking directly about specific students.",
+      question:"What should you do?",
+      choices:[
+        {l:"A", t:"Share what you know because the colleague seems to have good intentions.", cor:false, wf:"Good intentions do not override student privacy obligations. Sharing immigration-related information is a confidentiality violation."},
+        {l:"B", t:"Decline to share any student information, affirm her instinct to be inclusive, and suggest connecting with the school counselor for guidance.", cor:true},
+        {l:"C", t:"Report the colleague to administration for asking an inappropriate question.", cor:false, wf:"While the request raises concern, an immediate report without conversation is not the most appropriate first response."},
+        {l:"D", t:"Say nothing and walk away.", cor:false, wf:"Staying silent doesn't address the colleague's misunderstanding of appropriate boundaries or help them support students appropriately."},
+      ],
+      cf:"Student immigration status is confidential information. Educators should not share, speculate about, or confirm students' immigration status even with well-meaning colleagues. Protect confidentiality, model inclusive practice, and redirect to appropriate support channels.",
+    },
+    reflects:[
+      "How would I respond if a student disclosed immigration-related fear during class?",
+      "Do I know who the primary support contact is at my school for students in crisis?",
+      "What is one thing I can do this week to make my classroom feel safer for all students?",
+      "How do I currently handle confidential student information, and what might I need to change?",
+    ],
+    kc:[
+      {q:"Can a school deny enrollment to a student based on immigration status?", opts:["Yes, if they cannot provide documentation","No — immigration status cannot be used to deny enrollment","Only if the district has a policy allowing it","Only for undocumented students over 18"], cor:1},
+      {q:"An educator's first step when a student discloses immigration-related fear should be:", opts:["Call the student's parents immediately","Continue the lesson to avoid drawing attention","Step aside privately, listen calmly, and refer to the counselor","Report the incident to the district office"], cor:2},
+      {q:"True or False: Educators are legally required to report undocumented students to immigration authorities.", opts:["True","False"], cor:1},
+      {q:"Which of the following is a confidentiality violation?", opts:["Referring a student to the school counselor","Sharing a student's immigration status with a well-meaning colleague","Documenting a student's emotional distress in school records","Connecting a family to community resources"], cor:1},
+      {q:"What should a school do if a family cannot provide immigration documents at enrollment?", opts:["Deny enrollment until documents are provided","Enroll the student — immigration documentation is not required","Place the student in a temporary status","Notify the district and await guidance"], cor:1},
+    ],
+    takeaways:[
+      "All students have the right to education regardless of immigration status",
+      "Schools cannot ask about or use immigration status to deny enrollment",
+      "Student immigration status is confidential — do not share without authorization",
+      "Respond to student distress with calm reassurance and a counselor referral",
+      "School is a sensitive location — students and families should be reassured it is safe",
+    ],
+  },
+  {
+    id:2, key:"s2",
+    title:"School & District Protocols for Immigration Enforcement",
+    short:"School Protocols",
+    color:"teal", bg:"#E1F4F6", fg:"#1A7F8E",
+    desc:"Step-by-step escalation procedures, staff roles, and realistic decision-making scenarios.",
+    hook:"It's 9:15 a.m. A front office staff member calls you over. Two individuals have entered the building and identified themselves as immigration enforcement officers. They are asking to speak with a student. What do you do right now?",
+    objs:[
+      "Identify appropriate school and district procedures when immigration enforcement or ICE-related concerns arise.",
+      "Determine appropriate escalation pathways and understand staff roles and responsibilities.",
+      "Distinguish between actions that should and should not occur in immigration-related situations.",
+      "Demonstrate appropriate decision-making during realistic school-based immigration scenarios.",
+    ],
+    polls:[
+      "I know the steps my school follows if immigration enforcement arrives.",
+      "I know who to contact first if I witness an immigration-related concern at school.",
+      "I feel confident about what I should and should not say or do in these situations.",
+    ],
+    roles:[
+      {role:"All Staff", desc:"Do NOT ask about immigration status. Refer to administrator immediately. Do not allow access to students without principal authorization."},
+      {role:"School Principal", desc:"Primary point of contact. Contact the district legal team and superintendent before granting any access. Document all interactions."},
+      {role:"Front Office", desc:"Do not provide information about students. Say: 'I need to involve our principal.' Do not sign any documents."},
+      {role:"Union Rep", desc:"Support fellow members. Know your rights. Contact MSEA if staff are being pressured to act outside their role."},
+    ],
+    dos:["Remain calm and professional at all times","Say: \"I need to involve our principal before proceeding\"","Alert your principal or administrator immediately","Document date, time, names, and what was said","Protect student confidentiality — do not share records","Contact MSEA if pressured to act outside your role"],
+    donts:["Ask students or families about their immigration status","Allow access to a student without principal authorization","Sign or accept any documents without legal review","Share student records without proper authorization","Respond to social media about the incident","Act alone — always involve your administrator first"],
+    content_steps:[
+      {t:"Stay calm", d:"Do not engage enforcement officers independently. Say: 'I need to get an administrator.'"},
+      {t:"Alert principal immediately", d:"The principal is the primary point of contact. Alert them before any other action."},
+      {t:"Principal contacts district", d:"Principal notifies the district legal team and superintendent before granting any access."},
+      {t:"Protect student privacy", d:"Do not share student records, names, or locations without written authorization reviewed by legal counsel."},
+      {t:"Document everything", d:"Record names, badge numbers, time of arrival, what was requested, and who was contacted."},
+      {t:"Support staff and students", d:"After the situation resolves, check in with staff and students. Notify MSEA if staff were pressured."},
+    ],
+    faqs:[
+      {q:"Can immigration officers enter my school without permission?", a:"Schools are sensitive locations. Officers should not enter without prior approval. Your principal must be contacted before any access is granted."},
+      {q:"What if an officer shows me a warrant?", a:"Do not act independently. Locate your principal immediately. Only a judicial warrant (not an administrative warrant) may compel cooperation, and only after legal review."},
+      {q:"Do I have to answer an officer's questions?", a:"No. You may politely say: 'I am not able to speak with you without my administrator present.' Then locate your principal immediately."},
+    ],
+    scen1:{
+      title:"Immigration enforcement at the front door",
+      vignette:"It is 9:20 a.m. on a Tuesday. You are a front office staff member when two individuals enter the school lobby. They show badges and state they are immigration enforcement officers. They say they need to speak with a specific student by name. The student is currently in class. No administrator is immediately visible.",
+      question:"What should you do FIRST?",
+      choices:[
+        {l:"A", t:"Ask the officers to wait and immediately contact your principal or designee.", cor:true},
+        {l:"B", t:"Escort the officers to the student's classroom so they can speak with the student.", cor:false, wf:"This bypasses the principal and grants unauthorized access to a student — a serious protocol violation."},
+        {l:"C", t:"Call the student to the front office and let the officers speak with them.", cor:false, wf:"This places the student in a high-stress situation without administrator involvement."},
+        {l:"D", t:"Ask the officers for more documentation and sign any forms they present.", cor:false, wf:"Staff should never sign or accept documents independently. This requires principal and legal review."},
+      ],
+      cf:"Per MSDE guidance, schools are sensitive locations. Immigration enforcement officers do not have an automatic right to access students. Your role is to remain calm, not engage independently, and immediately contact your principal or designee, who is the appropriate point of contact before any further action.",
+    },
+    scen2:{
+      title:"Supporting a concerned colleague",
+      vignette:"After school, a fellow union member and third-grade teacher, Ms. Rivera, pulls you aside. She is visibly shaken. She says: 'This morning, two people came into the building and I think they were ICE. I didn't know what to do. I just kept teaching. Was that wrong? I'm scared this will happen again.'",
+      question:"Which is the BEST response from you as a colleague?",
+      choices:[
+        {l:"A", t:"Tell her not to worry — it probably wasn't ICE. She shouldn't let it affect her teaching.", cor:false, wf:"Dismissing her concern is not supportive and prevents appropriate documentation and follow-up."},
+        {l:"B", t:"Listen supportively, acknowledge her concerns, and direct her to the principal and building union rep for guidance and documentation.", cor:true},
+        {l:"C", t:"Share the incident with other colleagues in the hallway so everyone is aware.", cor:false, wf:"Sharing incident details informally may breach confidentiality and spread misinformation."},
+        {l:"D", t:"Tell her she did the right thing and that it is not her responsibility to act.", cor:false, wf:"While continuing to teach was appropriate in the moment, ignoring documentation and peer support responsibilities is not."},
+      ],
+      cf:"Trauma-informed, supportive responses validate the colleague's fear without dismissing it. Directing her to the principal ensures the incident is documented and escalated properly. The union rep can provide guidance on her rights under MSEA guidance.",
+    },
+    reflects:[
+      "What is my role if immigration enforcement concerns arise at my school?",
+      "Who is my first point of contact, and do I know how to reach them quickly?",
+      "What is one thing I will do differently after completing this section?",
+      "How can I support a union colleague or student experiencing immigration-related fear?",
+    ],
+    kc:[
+      {q:"Who is the primary point of contact when immigration enforcement arrives at a school?", opts:["Any available teacher","The front office staff member who greeted them","The school principal","The student's parent or guardian"], cor:2},
+      {q:"True or False: Front office staff may escort an officer to a student's classroom if asked politely.", opts:["True","False"], cor:1},
+      {q:"Which type of warrant may compel school cooperation after legal review?", opts:["An administrative warrant","A judicial warrant","Either type if signed","No warrant is ever sufficient"], cor:1},
+      {q:"A colleague is upset after an enforcement encounter. Your FIRST step should be:", opts:["Tell her not to worry","Post about it in the staff group chat","Listen supportively and direct her to the principal and union rep","Handle it yourself"], cor:2},
+      {q:"What should staff document during an enforcement encounter?", opts:["Only the student's name","Names, badge numbers, time, and what was requested","Nothing — documentation is the principal's job","Only what officers said"], cor:1},
+    ],
+    takeaways:[
+      "Schools are sensitive locations — enforcement access is not automatic",
+      "Your principal is always the first point of contact",
+      "Staff should never share student records or sign documents independently",
+      "Document all interactions: names, badges, time, what was requested",
+      "Support colleagues with calm, trauma-informed responses",
+      "Contact MSEA if you are pressured to act outside your role",
+    ],
+  },
+  {
+    id:3, key:"s3",
+    title:"Educator & School Staff Guidance",
+    short:"Educator Guidance",
+    color:"coral", bg:"#FAECE7", fg:"#993C1D",
+    desc:"Trauma-informed communication, professional boundaries, and role-based workplace applications.",
+    hook:"Opening scenario: A parent calls the front office in tears. She explains in broken English that her husband was detained this morning. She wants to know if her children are safe at school and whether the school will call immigration. You are the one who picked up the phone.",
+    objs:[
+      "Identify educator and staff responsibilities when supporting immigrant students and families.",
+      "Determine appropriate communication strategies for emotionally sensitive situations.",
+      "Recognize professional boundaries and confidentiality expectations in educator roles.",
+      "Demonstrate trauma-informed and culturally responsive educator responses.",
+    ],
+    polls:[
+      "I feel equipped to respond when a student or family shares immigration-related fear with me.",
+      "I know my professional boundaries when supporting students in crisis.",
+      "I understand what trauma-informed communication looks like in school settings.",
+    ],
+    roles:[
+      {role:"Classroom Teacher", desc:"Provide emotional support, maintain classroom safety, and refer to the counselor. Do not share student information beyond school need."},
+      {role:"School Counselor", desc:"Primary emotional support provider. Provide trauma-informed care, community resource referrals, and culturally sensitive family communication."},
+      {role:"Front Office Staff", desc:"Respond to family calls with calm, professional language. Do not confirm or deny student immigration status. Connect to appropriate staff."},
+      {role:"Union Representative", desc:"Advise members on professional rights and responsibilities. Support colleagues navigating emotionally difficult situations."},
+    ],
+    content_steps:[
+      {t:"Breathe and center", d:"Before responding, pause. Your calm presence directly influences the emotional safety of the interaction."},
+      {t:"Acknowledge the emotion", d:"Say: 'I can hear how frightening this is.' Validate feelings before moving to information."},
+      {t:"Use plain, clear language", d:"Avoid jargon, legal terms, or anything that could add confusion. Speak slowly and clearly."},
+      {t:"Stay within your role", d:"It's appropriate to say: 'Let me connect you with someone who can help.' You don't need all the answers."},
+      {t:"Connect to supports", d:"Refer to the school counselor, principal, or community resources. Give specific names and next steps."},
+      {t:"Document and follow up", d:"Note the interaction and follow up the next day to ensure the family or student received support."},
+    ],
+    faqs:[
+      {q:"What if a family asks if the school will report them to immigration?", a:"Reassure families that schools do not contact immigration authorities and are considered sensitive locations. Confidentiality is a professional obligation."},
+      {q:"How do I support a student whose parent has been detained without overstepping my role?", a:"Listen, validate, refer to the school counselor, and provide a sense of stability. You do not need to solve the situation — your role is to ensure support."},
+      {q:"What if I feel overwhelmed or uncertain in these situations?", a:"It's normal to feel uncertain. Seek support from your building rep or MSEA. You do not have to navigate these situations alone."},
+    ],
+    scen1:{
+      title:"A family calls the school in crisis",
+      vignette:"Maria's mother calls the front office. She is crying and speaking quickly, switching between English and Spanish. She says her husband was detained this morning and wants to know if Maria is safe at school and whether the school will call immigration. You are the front office staff member who answered.",
+      question:"Which is the BEST response?",
+      choices:[
+        {l:"A", t:"Tell her you can't discuss immigration matters and transfer her to voicemail.", cor:false, wf:"Transferring a distressed parent to voicemail without support is not a trauma-informed or professional response."},
+        {l:"B", t:"Remain calm, acknowledge her fear, assure her that school is a safe place that does not contact immigration authorities, and offer to connect her with the school counselor.", cor:true},
+        {l:"C", t:"Confirm that Maria is at school and share details about her schedule to reassure the mother.", cor:false, wf:"Sharing specific student schedule or location information without appropriate authorization may violate privacy even with a parent in this context."},
+        {l:"D", t:"Tell her you are not allowed to discuss this and hang up.", cor:false, wf:"This response fails to provide any support and may cause the family to distrust the school entirely."},
+      ],
+      cf:"Front office staff should respond to distressed family calls by staying calm, acknowledging the emotion, and providing basic reassurance that school is a sensitive location that does not contact immigration authorities. Always offer to connect the family to a counselor or administrator.",
+    },
+    scen2:{
+      title:"A student asks if you will tell immigration about their family",
+      vignette:"After class, 5th grader Carlos waits until other students leave. He asks: 'My mom said I shouldn't tell anyone about my family. But are you going to tell immigration where we live? My teacher last year told someone and it caused problems.' He is watching your face closely.",
+      question:"What is the BEST response?",
+      choices:[
+        {l:"A", t:"Tell him you are required by law to report certain things, so you can't make promises.", cor:false, wf:"This is inaccurate and likely to cause significant distress. Educators are not required to report immigration status."},
+        {l:"B", t:"Assure Carlos that school is a safe place, that you do not share family information with immigration authorities, and let him know who he can talk to if he has worries.", cor:true},
+        {l:"C", t:"Tell him not to worry and change the subject to avoid the conversation.", cor:false, wf:"Avoiding the question dismisses a real and legitimate fear. This student is asking for safety reassurance."},
+        {l:"D", t:"Explain the situation to his other teachers so they can also provide reassurance.", cor:false, wf:"Sharing details of this conversation with other staff without need may violate the student's privacy and the trust he placed in you."},
+      ],
+      cf:"When a student directly asks about reporting obligations, respond with calm, honest reassurance grounded in MSDE guidance: schools do not contact immigration authorities, and student information is confidential. Build trust, maintain privacy, and provide a named point of contact for ongoing concerns.",
+    },
+    reflects:[
+      "How do I currently communicate with families in emotionally sensitive situations?",
+      "What professional boundaries should I be more intentional about maintaining?",
+      "Who at my school is the best first contact for a student experiencing immigration-related fear?",
+      "How can I make my classroom or office environment feel safer for immigrant students and families?",
+    ],
+    kc:[
+      {q:"True or False: School counselors are the primary emotional support provider for students in immigration-related crisis.", opts:["True","False"], cor:0},
+      {q:"When a family asks if the school will report them to immigration, the appropriate response is:", opts:["Confirm you are required to report if asked","Reassure them schools are sensitive locations and do not contact immigration authorities","Transfer them to the principal without explanation","Decline to answer the question"], cor:1},
+      {q:"Which communication approach is most appropriate when speaking with a distressed parent?", opts:["Provide information immediately to be efficient","Acknowledge the emotion before providing information","Maintain a professional distance to avoid overstepping","Transfer to a staff member who speaks their language without explanation"], cor:1},
+      {q:"True or False: Educators should share details of a student's immigration situation with colleagues to coordinate support.", opts:["True","False — only on a strict need-to-know basis"], cor:1},
+      {q:"What should front office staff do if a distressed family member calls asking about their child?", opts:["Ask them to call back when they are calmer","Listen, reassure, and connect to a counselor or administrator","Provide the child's schedule to reassure them","Decline to speak until an administrator is available"], cor:1},
+    ],
+    takeaways:[
+      "Each staff role has specific responsibilities — know yours",
+      "Trauma-informed communication starts with acknowledging emotion before information",
+      "Schools do not contact immigration authorities — communicate this clearly",
+      "Confidentiality applies to family and student information shared in crisis",
+      "Stay within your professional role and connect others to appropriate support",
+      "Seek support from MSEA or your building rep if you feel overwhelmed",
+    ],
+  },
+  {
+    id:4, key:"s4",
+    title:"Resources for Families",
+    short:"Family Resources",
+    color:"pink", bg:"#FBEAF0", fg:"#993556",
+    desc:"School, district, state, and community resources — and referral practices that build family trust.",
+    hook:"Opening scenario: A parent who rarely communicates with the school shows up unannounced. Through a student acting as interpreter, you learn she is asking for help — she's afraid to call government offices, and she's worried about her children. You have five minutes before your next class. What do you know, and how do you help her feel safe asking?",
+    objs:[
+      "Identify school, district, state, union, and community resources available to immigrant students and families.",
+      "Determine when and how to refer families to appropriate supports.",
+      "Demonstrate understanding of educator roles in connecting families to resources while maintaining trust.",
+      "Identify communication approaches that reduce fear and confusion for students and families.",
+    ],
+    polls:[
+      "I know what community resources are available for immigrant families in my district.",
+      "I feel confident connecting families to support while maintaining my professional boundaries.",
+      "I understand when and how to make a warm referral to the school counselor for family needs.",
+    ],
+    roles:[
+      {role:"Classroom Teacher", desc:"Identify students who may need additional family support. Make warm referrals to counselors. Avoid probing questions about family situations."},
+      {role:"School Counselor", desc:"Primary referral connector. Maintain up-to-date knowledge of community resources. Navigate systems on behalf of families when appropriate."},
+      {role:"Family Liaison/ELL Staff", desc:"Support multilingual families in navigating school and community systems. Provide interpretation support and culturally responsive communication."},
+      {role:"Union Rep / MSEA", desc:"Connect members to MSEA-specific resources and guidance. Assist when staff are unsure about supporting families appropriately."},
+    ],
+    content_steps:[
+      {t:"Assess the immediate need", d:"Listen to understand the family's most urgent concern before offering resources. Do not overwhelm with multiple options at once."},
+      {t:"Choose the right resource", d:"Match the resource to the need — legal questions to legal aid, food needs to food bank, mental health to counselor."},
+      {t:"Offer a warm handoff", d:"Where possible, introduce the family to the contact person directly rather than just providing a phone number."},
+      {t:"Use plain language", d:"Explain resources clearly and simply. Avoid bureaucratic language. Provide written information if available."},
+      {t:"Respect family decisions", d:"Families may decline resources for many reasons. Do not push. Let them know support is available when they are ready."},
+      {t:"Follow up", d:"Check in with the student the following week to see if the family was able to access the support they needed."},
+    ],
+    faqs:[
+      {q:"What community resources are available for immigrant families in Maryland?", a:"Resources include local legal aid organizations, MSEA member assistance, Maryland state immigrant services, school-based family liaisons, and community organizations. Ask your school counselor for a current, district-specific resource list."},
+      {q:"What if a family is afraid to contact outside agencies?", a:"Respect that fear and don't pressure them. Offer school-based supports first. Let them know you will hold information in confidence. The decision to seek outside help is theirs."},
+      {q:"Can I refer a family to MSEA for support?", a:"Yes. MSEA's Immigration Task Force Team provides guidance and support for members and the families they serve. Connecting through your building rep is an appropriate referral path."},
+    ],
+    scen1:{
+      title:"A parent needs help navigating resources",
+      vignette:"After dismissal, a mother approaches you with her 7-year-old son acting as interpreter. She is asking about legal help after a family member was detained. She is tearful and mentions she doesn't trust calling unknown organizations because she is afraid. You are a classroom teacher. It's 3:30 p.m.",
+      question:"What is the MOST appropriate response?",
+      choices:[
+        {l:"A", t:"Give her the phone numbers for three legal aid organizations and send her on her way.", cor:false, wf:"Handing over a list of numbers without context can feel overwhelming, especially to a family already in crisis experiencing distrust of outside organizations."},
+        {l:"B", t:"Listen with empathy, assure her the conversation is private, and offer to walk with her to connect with the school counselor before she leaves.", cor:true},
+        {l:"C", t:"Tell her this is outside your role as a teacher and she should contact a lawyer.", cor:false, wf:"While legal referral may be appropriate, a flat dismissal ignores the educator's responsibility to connect families to school-based support first."},
+        {l:"D", t:"Take notes on her situation and share the details at tomorrow's staff meeting.", cor:false, wf:"Sharing details of this conversation with others without the family's knowledge or consent is a confidentiality violation."},
+      ],
+      cf:"Educators are not legal advisors, but they are resource connectors. The appropriate response is to provide emotional safety, maintain confidentiality, and make a warm handoff to the school counselor who has access to appropriate referral networks and multilingual supports.",
+    },
+    scen2:{
+      title:"A student asks you for help finding community support",
+      vignette:"A high school student named Destiny approaches you privately after class. She says her family is looking for immigration legal help but doesn't know where to start and doesn't want to search online because she's worried about privacy. She says: 'I trust you. Can you help us find something safe?'",
+      question:"What should you do?",
+      choices:[
+        {l:"A", t:"Search immigration lawyers online and text her the links.", cor:false, wf:"Providing unvetted online search results for immigration legal services could direct the family to unreliable or harmful sources."},
+        {l:"B", t:"Acknowledge her trust, let her know you'll connect her with the school counselor who has vetted, confidential resource options, and check in with her the next day.", cor:true},
+        {l:"C", t:"Tell her the school can't help with immigration issues.", cor:false, wf:"While schools don't provide legal services, they maintain community resource connections and have a responsibility to connect students to appropriate support."},
+        {l:"D", t:"Contact her parents to let them know she came to you.", cor:false, wf:"Without Destiny's permission, sharing that she came to you for help could undermine the trust she placed in you and may not align with her family's wishes."},
+      ],
+      cf:"When a student places trust in an educator for sensitive help, honor that trust, protect privacy, and make a warm referral to the school counselor who is best positioned to connect the family to vetted, confidential community legal and support resources.",
+    },
+    reflects:[
+      "Do I know the school counselor's name and how to reach them for family referrals?",
+      "What community resources for immigrant families am I aware of in my district?",
+      "How do I currently communicate with families who speak languages other than English?",
+      "What would I do if a family approached me for help I don't know how to provide?",
+    ],
+    kc:[
+      {q:"Who is typically the primary referral connector for immigrant families at a school?", opts:["The classroom teacher","The school counselor","The principal","The district office"], cor:1},
+      {q:"True or False: Educators should refer families directly to outside legal organizations without first connecting to school-based resources.", opts:["True","False"], cor:1},
+      {q:"A family declines a resource referral. The best response is:", opts:["Insist because it's in their best interest","Document the refusal and report it","Respect their decision and let them know support is available when they are ready","Try a different referral option immediately"], cor:2},
+      {q:"Using a child as a long-term interpreter for sensitive family conversations is:", opts:["Acceptable if the child is over 12","Required when no interpreter is available","Not a best practice — seek a qualified interpreter","Only acceptable for medical conversations"], cor:2},
+      {q:"True or False: MSEA's Immigration Task Force Team can be a referral resource for families through the building rep.", opts:["True","False"], cor:0},
+    ],
+    takeaways:[
+      "Know your school counselor — they are the primary family resource connector",
+      "Warm handoffs are more effective than lists of phone numbers",
+      "Respect family decisions to decline resources without pressure",
+      "Confidentiality applies to resource referral conversations",
+      "Children should not serve as long-term interpreters for sensitive conversations",
+      "MSEA's Immigration Task Force is a resource for both staff and the families they serve",
+    ],
+  },
+  {
+    id:5, key:"s5",
+    title:"Bullying Prevention & School Climate",
+    short:"Bullying Prevention",
+    color:"amber", bg:"#FAEEDA", fg:"#854F0B",
+    desc:"Recognizing exclusion and discrimination — and intervention strategies that foster belonging.",
+    hook:"Opening scenario: During lunch, you overhear a group of students telling another student: 'You're going to get deported anyway, so why are you even here?' The student being targeted looks down and doesn't respond. Other students are watching to see what you do.",
+    objs:[
+      "Identify behaviors that contribute to exclusion, fear, or discrimination related to immigration concerns.",
+      "Determine appropriate intervention strategies during classroom and school-based incidents.",
+      "Identify strategies that foster safe, affirming, and welcoming school environments.",
+      "Demonstrate understanding of educator responsibilities related to school climate and belonging.",
+    ],
+    polls:[
+      "I feel confident intervening when I witness bias-based comments or behavior at school.",
+      "I know the difference between a general conflict and a bias-based incident requiring documentation.",
+      "I actively contribute to an inclusive school climate in my daily practice.",
+    ],
+    roles:[
+      {role:"Classroom Teacher", desc:"Intervene immediately during incidents. Document what occurred. Report to administration. Follow up with students involved on both sides."},
+      {role:"School Counselor", desc:"Provide support for targeted students. Facilitate restorative conversations. Connect students and families to ongoing support resources."},
+      {role:"Administrator", desc:"Receive and investigate documented incidents. Apply appropriate disciplinary response. Communicate with families of students involved."},
+      {role:"All Staff", desc:"Model inclusive language and practice. Interrupt bias when witnessed. Create environments where all students feel they belong."},
+    ],
+    content_steps:[
+      {t:"Interrupt immediately", d:"Don't wait or walk past. A calm, firm intervention signals to all students that this behavior is not acceptable here."},
+      {t:"Address the targeted student first", d:"Check in privately with the student who was targeted. Ask how they are doing and what support they need."},
+      {t:"Address the behavior, not the identity", d:"Respond to what was said or done. Focus on impact: 'What you said was harmful to people in this school.'"},
+      {t:"Document the incident", d:"Record what happened, who was involved, time, location, and what was said. Submit through school reporting channels."},
+      {t:"Notify administration", d:"Report the incident to your administrator according to school protocol. Bias-based incidents require documented follow-up."},
+      {t:"Follow up with all students", d:"Check in with targeted and responding students in the days following. Restorative approaches support longer-term climate repair."},
+    ],
+    faqs:[
+      {q:"What is the difference between a conflict and a bias-based incident?", a:"A conflict is a mutual disagreement. A bias-based incident targets a student because of their identity — such as immigration status, nationality, or language. These require different responses and formal documentation."},
+      {q:"What if the student being targeted asks me not to report the incident?", a:"Explain that you have a professional obligation to document and report bias-based incidents, but that you will support them through the process and share information only as required."},
+      {q:"How do I create a classroom environment that reduces the likelihood of these incidents?", a:"Build community through inclusive curriculum, positive norms, and explicit conversations about belonging and respect. Students need to see their identities reflected and valued."},
+    ],
+    scen1:{
+      title:"An anti-immigrant comment in the classroom",
+      vignette:"During a class discussion about current events, a student says: 'People who come here illegally deserve whatever happens to them. They should have thought about it before breaking the law.' Two students visibly react. One appears upset and looks at the floor. The discussion has stopped.",
+      question:"What is the BEST response in this moment?",
+      choices:[
+        {l:"A", t:"Tell the student that is an interesting perspective and move on to avoid conflict.", cor:false, wf:"Validating or ignoring a statement that causes visible harm communicates that such comments are acceptable, undermining classroom safety."},
+        {l:"B", t:"Pause the discussion, acknowledge that this topic affects people in the room differently, redirect toward the impact of language, and check in privately with affected students after class.", cor:true},
+        {l:"C", t:"Immediately remove the student from class and send them to the office.", cor:false, wf:"An immediate removal without instructional response misses an opportunity to address impact and may escalate unnecessarily at this stage."},
+        {l:"D", t:"Argue back against the student's opinion to model correct thinking.", cor:false, wf:"Engaging in a debate may entrench positions and shifts focus away from the students who were harmed."},
+      ],
+      cf:"The most effective immediate response is to pause the discussion, acknowledge that the topic touches real lives in the room, redirect attention to the impact of language, and ensure students who appeared upset receive private follow-up after class. Document the incident and notify administration.",
+    },
+    scen2:{
+      title:"Social exclusion in the hallway",
+      vignette:"You notice that a group of students consistently excludes one student from their lunch table. One day you overhear someone in the group say quietly: 'Don't let her sit here. My dad says her family is here illegally.' The excluded student is standing alone with her tray. No one else seems to notice.",
+      question:"What should you do?",
+      choices:[
+        {l:"A", t:"Wait and observe for a few more days before intervening to confirm it's a pattern.", cor:false, wf:"The student is experiencing harm now. Waiting leaves her isolated and signals that exclusion is tolerated."},
+        {l:"B", t:"Intervene immediately to ensure the student is included, address the exclusionary behavior privately with the group later, and document and report the bias-based comment.", cor:true},
+        {l:"C", t:"Pull the excluded student aside to advise her to find other friends.", cor:false, wf:"Placing responsibility for the exclusion on the targeted student sends the wrong message and fails to address the bias-based behavior."},
+        {l:"D", t:"Contact the parents of the students who made the comment immediately.", cor:false, wf:"While family communication may be part of the response, direct parent contact without involving administration first is outside appropriate protocol."},
+      ],
+      cf:"Bias-based social exclusion is a form of bullying requiring immediate and documented response. The educator's first responsibility is to the targeted student's immediate wellbeing. The bias-based comment must be documented and reported. A restorative, private conversation with involved students should follow through appropriate channels.",
+    },
+    reflects:[
+      "What would I do if I witnessed a bias-based comment in my classroom and felt unsure?",
+      "How do I currently model inclusive language and practice in my daily interactions?",
+      "Is there a student or group who may be experiencing exclusion related to immigration concerns?",
+      "What is one change I can make to strengthen belonging for all students?",
+    ],
+    kc:[
+      {q:"What distinguishes a bias-based incident from a general conflict?", opts:["The number of students involved","A bias-based incident targets a student because of their identity","The location where it occurs","Whether a teacher witnessed it"], cor:1},
+      {q:"True or False: Educators should wait to see if a pattern emerges before intervening in potential bias-based exclusion.", opts:["True","False — intervene to address harm immediately"], cor:1},
+      {q:"After a bias-based classroom incident, which student should the educator check in with first?", opts:["The student who made the comment","The student who appeared targeted or upset","All students equally","The administrator before speaking to any student"], cor:1},
+      {q:"True or False: Placing responsibility on a targeted student to find new friends is an appropriate response to exclusion.", opts:["True","False"], cor:1},
+      {q:"What must educators do after witnessing a bias-based incident?", opts:["Handle it informally to avoid escalation","Document the incident and report through appropriate school channels","Only act if parents request it","Refer to another staff member"], cor:1},
+    ],
+    takeaways:[
+      "Bias-based incidents require immediate intervention — do not walk past",
+      "Address the behavior and its impact, not assumptions about intent",
+      "Document all bias-based incidents through school reporting channels",
+      "Targeted students need private follow-up — check in after any incident",
+      "Build belonging proactively through inclusive curriculum and classroom norms",
+      "Restorative approaches support longer-term school climate repair",
+    ],
+  },
+];
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+const STATE = {
+  route: "home",
+  secId: null,
+  sub: "overview",
+  polls: {},        // {s1_q0: 2, ...}
+  scen: {},         // {s1_1: {answered:true, choice:2}, ...}
+  kc: {},           // {s1_q0: 1, ...}
+  reflects: {},     // {s1_q0: "text..."}
+  visited: {},      // {s1: Set([overview, objectives...])}
+  faqOpen: {},      // {s1_0: true}
+};
+
+const STEPS = ["overview","objectives","prior","roles","content","faq","scenario1","scenario2","reflection","assessment","summary"];
+const STEP_LABELS = {overview:"Overview",objectives:"Objectives",prior:"Prior Knowledge",roles:"Roles",content:"Key Concepts",faq:"FAQ",scenario1:"Scenario 1",scenario2:"Scenario 2",reflection:"Reflection",assessment:"Knowledge Check",summary:"Summary"};
+
+function secVisited(key) {
+  if (!STATE.visited[key]) STATE.visited[key] = new Set(["overview"]);
+  return STATE.visited[key];
+}
+function markVisited(key, sub) { secVisited(key).add(sub); }
+function secProgress(key) {
+  return Math.round((secVisited(key).size / STEPS.length) * 100);
+}
+function allSectionsProgress() {
+  let total = 0;
+  SECTIONS.forEach(s => { total += secProgress(s.key); });
+  return Math.round(total / SECTIONS.length);
+}
+
+function go(route, secId, sub) {
+  STATE.route = route;
+  if (secId !== undefined) STATE.secId = secId;
+  if (sub !== undefined) {
+    STATE.sub = sub;
+    if (STATE.secId !== null) markVisited(SECTIONS[STATE.secId].key, sub);
+  }
+  render();
+  document.getElementById("content").scrollTop = 0;
+  window.scrollTo({top:0,behavior:"instant"});
+  document.body.classList.remove("sidebar-open");
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function renderSidebar() {
+  const sb = document.getElementById("sidebar");
+  let h = `<div class="brand"><div class="brand-tag">MSEA Professional Learning</div><div class="brand-name">Immigration Guidance for Staff & Educators</div></div>
+  <div class="nav-label">Course</div>
+  <ul class="navlist"><li class="navitem">
+    <button class="navbtn ${STATE.route==='home'?'active':''}" onclick="go('home')">
+      <span class="nnum">⌂</span> Course Home
+    </button>
+  </li></ul>
+  <div class="nav-label">Sections</div>
+  <ul class="navlist">`;
+
+  SECTIONS.forEach((sec, i) => {
+    const isActive = STATE.route==='section' && STATE.secId===i;
+    const prog = secProgress(sec.key);
+    const done = prog === 100;
+    h += `<li class="navitem">
+      <button class="navbtn ${isActive?'active':''}" onclick="go('section',${i},'overview')">
+        <span class="nnum">${sec.id}</span> ${sec.short}
+        <span class="nbadge ${done?'done':''}">${done?'Done':prog+'%'}</span>
+      </button>
+      ${isActive ? `<ul class="subnav">${STEPS.map(step=>`<li><button class="subbtn ${STATE.sub===step?'active':''} ${secVisited(sec.key).has(step)?'done':''}" onclick="go('section',${i},'${step}')">${STEP_LABELS[step]}</button></li>`).join('')}</ul>` : ''}
+    </li>`;
+  });
+
+  h += `</ul><div class="sb-foot">Full Prototype · All 5 Sections · SAM Iteration 1</div>`;
+  sb.innerHTML = h;
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+function renderTopbar() {
+  const bc = document.getElementById("bc");
+  const pill = document.getElementById("ppill");
+  if (STATE.route==='home') {
+    bc.innerHTML = `<span>MSEA Immigration Guidance</span><span class="s">/</span><b>Course Home</b>`;
+    pill.textContent = "Course Overview"; pill.className = "pill prev";
+  } else {
+    const sec = SECTIONS[STATE.secId];
+    const stepLbl = STEP_LABELS[STATE.sub] || "";
+    bc.innerHTML = `<span>MSEA Immigration Guidance</span><span class="s">/</span><span>Section ${sec.id}</span><span class="s">/</span><b>${stepLbl}</b>`;
+    pill.textContent = "Fully Interactive"; pill.className = "pill full";
+  }
+}
+
+/* ============================================================
+   HOME SCREEN
+   ============================================================ */
+function renderHome() {
+  const overall = allSectionsProgress();
+  return `
+    <div class="ey">Course Home</div>
+    <h1 class="ptitle">Introduction to MSDE Immigration Guidance</h1>
+    <p class="psub">A self-paced, nonlinear learning experience for MSEA staff, educators, and school-based personnel. Complete sections in any order based on your immediate workplace need.</p>
+    ${overall > 0 ? `
+    <div class="prog-wrap" style="margin-bottom:22px;">
+      <div class="prog-track"><div class="prog-fill" style="width:${overall}%;"></div></div>
+      <div class="prog-lbl">Overall: ${overall}% complete</div>
+    </div>` : ''}
+    <h3 style="font-size:15px;margin-bottom:13px;">Module Sections</h3>
+    <div class="mgrid">
+      ${SECTIONS.map((sec,i)=>{
+        const prog = secProgress(sec.key);
+        const statLbl = prog===100 ? 'Completed' : prog > 0 ? `${prog}% started` : 'Not started';
+        const statCls = prog===100 ? 'done' : prog > 0 ? 'prog' : 'new';
+        return `<div class="mcard" onclick="go('section',${i},'overview')">
+          <div class="mc-top">
+            <div class="mc-ico" style="background:${sec.bg};color:${sec.fg};">${String(sec.id).padStart(2,'0')}</div>
+            <span class="mc-stat ${statCls}">${statLbl}</span>
+          </div>
+          <div class="mc-title">${sec.title}</div>
+          <div class="mc-desc">${sec.desc}</div>
+          <div class="mc-bar"><div class="mc-bar-fill" style="width:${prog}%;"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   SECTION RENDERER (dispatcher)
+   ============================================================ */
+function renderSection() {
+  const sec = SECTIONS[STATE.secId];
+  const prog = secProgress(sec.key);
+  const pills = STEPS.map(step => {
+    const done = secVisited(sec.key).has(step);
+    const cur = STATE.sub === step;
+    return `<button class="spill ${done?'done':''} ${cur?'cur':''}" onclick="go('section',${STATE.secId},'${step}')">${STEP_LABELS[step]}</button>`;
+  }).join('');
+
+  let body = '';
+  switch(STATE.sub) {
+    case 'overview':    body = renderOverview(sec); break;
+    case 'objectives':  body = renderObjectives(sec); break;
+    case 'prior':       body = renderPrior(sec); break;
+    case 'roles':       body = renderRoles(sec); break;
+    case 'content':     body = renderContent(sec); break;
+    case 'faq':         body = renderFAQ(sec); break;
+    case 'scenario1':   body = renderScenario(sec, 1); break;
+    case 'scenario2':   body = renderScenario(sec, 2); break;
+    case 'reflection':  body = renderReflection(sec); break;
+    case 'assessment':  body = renderAssessment(sec); break;
+    case 'summary':     body = renderSummary(sec); break;
+    default:            body = renderOverview(sec);
+  }
+
+  return `
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:${prog}%;"></div></div>
+      <div class="prog-lbl">${prog}% of Section ${sec.id} explored</div>
+    </div>
+    <div class="steps">${pills}</div>
+    ${body}
+  `;
+}
+
+function navBtns(prevStep, nextStep, nextLabel) {
+  const i = STATE.secId;
+  return `<div class="btn-row">
+    ${prevStep ? `<button class="btn" onclick="go('section',${i},'${prevStep}')">← Back</button>` : ''}
+    ${nextStep ? `<button class="btn btn-p" onclick="go('section',${i},'${nextStep}')">${nextLabel||'Continue →'}</button>` : ''}
+  </div>`;
+}
+
+/* ── OVERVIEW ── */
+function renderOverview(sec) {
+  return `
+    <span class="tag">Gagné Event 1 · Gain Attention</span>
+    <h1 class="ptitle">Section ${sec.id}: ${sec.title}</h1>
+    <div class="sbox">${sec.hook}</div>
+    <p style="color:var(--ink-s);font-size:14px;">This section will walk you through that situation and others like it, so you leave with a clear, confident answer.</p>
+    ${navBtns(null,'objectives','Begin Section '+sec.id+' →')}
+  `;
+}
+
+/* ── OBJECTIVES ── */
+function renderObjectives(sec) {
+  return `
+    <span class="tag">Gagné Event 2 · Inform Learners of Objectives</span>
+    <h1 class="ptitle">What you will be able to do</h1>
+    <p class="psub">By the end of Section ${sec.id}, you will:</p>
+    ${sec.objs.map((o,i)=>`
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);">
+        <div style="width:26px;height:26px;border-radius:50%;background:${sec.fg};color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">${i+1}</div>
+        <div style="font-size:14px;padding-top:3px;">${o}</div>
+      </div>`).join('')}
+    ${navBtns('overview','prior')}
+  `;
+}
+
+/* ── PRIOR KNOWLEDGE ── */
+function renderPrior(sec) {
+  const key = sec.key;
+  return `
+    <span class="tag">Gagné Event 3 · Stimulate Recall of Prior Learning</span>
+    <h1 class="ptitle">What do you already know?</h1>
+    <p class="psub">Not graded — tap a response for each statement to help frame what's ahead.</p>
+    ${sec.polls.map((q,i)=>{
+      const sel = STATE.polls[`${key}_${i}`];
+      const opts = ["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
+      return `<div class="poll-row">
+        <div class="poll-q">${i+1}. ${q}</div>
+        <div class="poll-scale">${opts.map((o,j)=>`<button class="popt ${sel===j?'sel':''}" onclick="setPoll('${key}',${i},${j})">${o}</button>`).join('')}</div>
+      </div>`;
+    }).join('')}
+    ${navBtns('objectives','roles')}
+  `;
+}
+
+/* ── ROLES ── */
+function renderRoles(sec) {
+  const hasDosDonts = sec.dos && sec.donts;
+  return `
+    <span class="tag">Gagné Event 4 · Present the Content</span>
+    <h1 class="ptitle">${hasDosDonts ? "What staff should and should not do" : "Key roles and responsibilities"}</h1>
+    <p class="psub">${hasDosDonts ? "MSDE guidance on appropriate responses to immigration enforcement inquiries." : "Understanding each role's scope during immigration-related situations."}</p>
+    ${hasDosDonts ? `
+      <div class="dgrid">
+        <div class="dcol"><div class="dhead do">✓ Do</div><div class="dbody"><ul>${sec.dos.map(d=>`<li>${d}</li>`).join('')}</ul></div></div>
+        <div class="dcol"><div class="dhead dont">✕ Do Not</div><div class="dbody"><ul>${sec.donts.map(d=>`<li>${d}</li>`).join('')}</ul></div></div>
+      </div>` : `
+      <div class="rgrid">
+        ${sec.roles.map(r=>`<div class="rcard"><div class="rhead">${r.role}</div><div class="rbody">${r.desc}</div></div>`).join('')}
+      </div>`}
+    ${!hasDosDonts ? '' : `
+      <h3 style="font-size:14px;margin:18px 0 10px;">Staff Roles at a Glance</h3>
+      <div class="rgrid">
+        ${sec.roles.map(r=>`<div class="rcard"><div class="rhead">${r.role}</div><div class="rbody">${r.desc}</div></div>`).join('')}
+      </div>`}
+    ${navBtns('prior','content')}
+  `;
+}
+
+/* ── CONTENT ── */
+function renderContent(sec) {
+  const hasMF = sec.myths;
+  return `
+    <span class="tag">Gagné Event 4 · Present the Content (continued)</span>
+    <h1 class="ptitle">${hasMF ? "Myths vs. Facts & Step-by-Step Guidance" : sec.id===2 ? "Step-by-step escalation protocol" : "Trauma-informed communication steps"}</h1>
+    ${hasMF ? `
+      <p class="psub">Common misconceptions and what MSDE guidance actually says.</p>
+      <div class="mf-grid">
+        ${sec.myths.map(m=>`
+          <div class="mf-card"><div class="mf-head myth">✕ Myth</div><div class="mf-body">${m.myth}</div></div>
+          <div class="mf-card"><div class="mf-head fact">✓ Fact</div><div class="mf-body">${m.fact}</div></div>
+        `).join('')}
+      </div>
+      <h3 style="font-size:14px;margin-bottom:10px;">Supporting students step by step</h3>` : `
+      <p class="psub">Follow these steps ${sec.id===2 ? "when immigration enforcement concerns arise at your school" : "when responding to emotionally sensitive situations"}.</p>`}
+    <div class="card">
+      <div class="slist">
+        ${sec.content_steps.map((s,i)=>`<div class="sitem">
+          <div class="snum">${i+1}</div>
+          <div><div class="stitle">${s.t}</div><div class="sdesc">${s.d}</div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${navBtns('roles','faq')}
+  `;
+}
+
+/* ── FAQ ── */
+function renderFAQ(sec) {
+  const key = sec.key;
+  return `
+    <span class="tag">Gagné Event 4 · Present the Content (continued)</span>
+    <h1 class="ptitle">Frequently asked questions</h1>
+    <p class="psub">Tap a question to expand the answer.</p>
+    <div id="faqlist">
+      ${sec.faqs.map((f,i)=>{
+        const open = !!STATE.faqOpen[`${key}_${i}`];
+        return `<div class="faq">
+          <button class="fq ${open?'open':''}" id="fqb_${key}_${i}" onclick="toggleFaq('${key}',${i})">
+            <span>${f.q}</span><span class="ch">▾</span>
+          </button>
+          <div class="fa" id="fa_${key}_${i}" style="max-height:${open?'200px':'0'};">
+            <div class="fa-in">${f.a}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    ${navBtns('content','scenario1','Continue to Scenario Practice →')}
+  `;
+}
+
+/* ── SCENARIO ── */
+function renderScenario(sec, num) {
+  const key = sec.key;
+  const scen = num===1 ? sec.scen1 : sec.scen2;
+  const st = STATE.scen[`${key}_${num}`] || {answered:false, choice:null};
+  const prevStep = num===1 ? 'faq' : 'scenario1';
+  const nextStep = num===1 ? (st.answered ? 'scenario2' : null) : (st.answered ? 'reflection' : null);
+
+  return `
+    <span class="tag">Gagné Event ${num===1?'5 + 6':'6'} · ${num===1?'Provide Learning Guidance &':'Elicit Performance'} ${num===1?'Elicit Performance':'(continued)'}</span>
+    <h1 class="ptitle">Scenario ${num} of 2: ${scen.title}</h1>
+    <div class="sbox">${scen.vignette}</div>
+    <p style="font-weight:600;font-size:14px;margin-bottom:11px;">${scen.question}</p>
+    ${scen.choices.map((c,i)=>{
+      let cls = '';
+      if (st.answered) {
+        if (c.cor) cls = 'cor';
+        else if (st.choice===i) cls = 'inc';
+        else cls = 'dim';
+      }
+      return `<button class="choice ${cls}" ${st.answered?'disabled':''} onclick="answerScen('${key}',${num},${i})">
+        <span class="lt">${c.l}</span>${c.t}
+      </button>`;
+    }).join('')}
+    ${st.answered ? `
+      <div class="fbpanel">
+        <div class="fbhead ${scen.choices[st.choice].cor?'c':'w'}">
+          ${scen.choices[st.choice].cor ? '✓ Correct' : '✕ Not quite — here\'s why'}
+        </div>
+        <div class="fbbody">
+          <p>${scen.choices[st.choice].cor ? scen.cf : scen.choices[st.choice].wf}</p>
+          ${!scen.choices[st.choice].cor ? `<p style="margin-top:10px;"><b>Why the correct answer works:</b> ${scen.cf}</p>` : ''}
+        </div>
+      </div>` : ''}
+    ${navBtns(prevStep, nextStep, num===1 ? 'Continue to Scenario 2 →' : 'Continue to Reflection →')}
+  `;
+}
+
+/* ── REFLECTION ── */
+function renderReflection(sec) {
+  const key = sec.key;
+  return `
+    <span class="tag">Gagné Event 6 + 8 · Elicit Performance & Assess Performance</span>
+    <h1 class="ptitle">Reflection: applying what you've learned</h1>
+    <p class="psub">Not graded — transfer-to-practice activity. Your responses are saved as you type.</p>
+    ${sec.reflects.map((q,i)=>`
+      <div class="card" style="margin-bottom:11px;">
+        <div class="rq">${i+1}. ${q}</div>
+        <textarea class="ri" placeholder="Type your response here…" oninput="saveReflect('${key}',${i},this.value)">${STATE.reflects[`${key}_${i}`]||''}</textarea>
+        <div class="cc">${(STATE.reflects[`${key}_${i}`]||'').length} characters</div>
+      </div>`).join('')}
+    ${navBtns('scenario2','assessment','Continue to Knowledge Check →')}
+  `;
+}
+
+/* ── ASSESSMENT ── */
+function renderAssessment(sec) {
+  const key = sec.key;
+  return `
+    <span class="tag">Gagné Event 8 · Assess Performance</span>
+    <h1 class="ptitle">Section ${sec.id} knowledge check</h1>
+    <p class="psub">5 questions, not graded — select an answer to see immediate feedback.</p>
+    ${sec.kc.map((item,i)=>{
+      const sel = STATE.kc[`${key}_${i}`];
+      const answered = sel !== undefined;
+      const correct = answered && sel === item.cor;
+      return `<div class="kci">
+        <div class="kcq"><span class="kcq-num">${i+1}</span>${item.q}</div>
+        <div>${item.opts.map((o,j)=>`<label class="kco">
+          <input type="radio" name="kc_${key}_${i}" ${sel===j?'checked':''} onchange="answerKC('${key}',${i},${j})"> ${o}
+        </label>`).join('')}</div>
+        <div class="kcr ${answered?'show':''} ${answered?(correct?'r':'w'):''}" id="kcr_${key}_${i}">
+          ${answered ? (correct ? '✓ Correct' : '✕ Not quite — correct answer: ' + item.opts[item.cor]) : ''}
+        </div>
+      </div>`;
+    }).join('')}
+    ${navBtns('reflection','summary','Continue to Summary →')}
+  `;
+}
+
+/* ── SUMMARY ── */
+function renderSummary(sec) {
+  const key = sec.key;
+  const answered = Object.keys(STATE.kc).filter(k=>k.startsWith(key+'_')).length;
+  const correct = Object.keys(STATE.kc).filter(k=>{
+    if (!k.startsWith(key+'_')) return false;
+    const qi = parseInt(k.split('_').pop());
+    return STATE.kc[k] === sec.kc[qi].cor;
+  }).length;
+
+  const nextSec = STATE.secId < 4 ? `<button class="btn btn-g" onclick="go('section',${STATE.secId+1},'overview')">Start Section ${STATE.secId+2} →</button>` :
+    `<button class="btn btn-g" onclick="go('home')">Return to Course Home</button>`;
+
+  return `
+    <span class="tag">Gagné Event 9 · Enhance Retention and Transfer</span>
+    <h1 class="ptitle">Section ${sec.id} Summary</h1>
+    ${answered > 0 ? `
+    <div class="score">
+      <div><div class="s-lbl">Knowledge Check Score</div><div class="s-num">${correct} / ${sec.kc.length}</div></div>
+      <div style="font-size:12px;color:rgba(255,255,255,.7);text-align:right;max-width:200px;">${answered<sec.kc.length?`${sec.kc.length-answered} question(s) unanswered`:'All questions answered'}</div>
+    </div>` : ''}
+    <h3 style="font-size:14px;margin-bottom:10px;">Key Takeaways</h3>
+    <div class="card" style="margin-bottom:16px;">
+      <ul style="margin:0;padding-left:18px;">
+        ${sec.takeaways.map(t=>`<li style="margin-bottom:7px;font-size:13.5px;">${t}</li>`).join('')}
+      </ul>
+    </div>
+    <h3 style="font-size:14px;margin-bottom:10px;">Just-in-Time Resources</h3>
+    ${[
+      {icon:"🔗", t:"MSDE Immigration Guidance Resources", d:"Maryland State Department of Education — immigration guidance hub", url:"https://marylandpublicschools.org/about/pages/dsfss/immigration.aspx"},
+      {icon:"🔗", t:"MSDE Best Practices for Educators", d:"MSDE memo on best practices for educators regarding immigration-related concerns", url:"https://marylandpublicschools.org/about/documents/dsfss/memo-best-practices-for-educators-a.pdf"},
+      {icon:"📞", t:"MSEA Member Support Line", d:"Contact MSEA directly for guidance and member assistance", url:"https://marylandeducators.org/contact-us/"},
+      {icon:"🔗", t:"District Legal Team Contact Procedures", d:"MSDE memo on legal resources and contacting district legal teams", url:"https://marylandpublicschools.org/about/documents/dsfss/memo-legal-resources-a.pdf"},
+    ].map(ja=>`<div class="ja">
+      <div class="ja-ico">${ja.icon}</div>
+      <div><div class="ja-title">${ja.t}</div><div class="ja-desc">${ja.d}</div></div>
+      <a href="${ja.url}" target="_blank" rel="noopener" class="btn ja-btn">Open →</a>
+    </div>`).join('')}
+    <div class="notice good" style="margin-top:18px;">
+      <span class="ni">✓</span>
+      <div>You've completed Section ${sec.id}. Return to any screen at any time using the sidebar or step pills above for just-in-time support.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="go('section',${STATE.secId},'overview')">← Revisit this section</button>
+      ${nextSec}
+    </div>
+  `;
+}
+
+/* ============================================================
+   INTERACTION HANDLERS
+   ============================================================ */
+function setPoll(key, q, val) { STATE.polls[`${key}_${q}`] = val; render(); }
+
+function answerScen(key, num, idx) {
+  const k = `${key}_${num}`;
+  if (STATE.scen[k] && STATE.scen[k].answered) return;
+  STATE.scen[k] = {answered:true, choice:idx};
+  render();
+}
+
+function answerKC(key, q, val) {
+  STATE.kc[`${key}_${q}`] = val;
+  render();
+}
+
+function saveReflect(key, q, val) {
+  STATE.reflects[`${key}_${q}`] = val;
+  // Update char count without full re-render
+  const cc = document.querySelectorAll('.cc');
+  const cards = document.querySelectorAll('.card');
+  // just update the character count of the textarea's parent card
+  const allTA = document.querySelectorAll('textarea.ri');
+  allTA.forEach((ta, i) => {
+    const ccEl = ta.nextElementSibling;
+    if (ccEl) ccEl.textContent = ta.value.length + ' characters';
+  });
+}
+
+function toggleFaq(key, i) {
+  const k = `${key}_${i}`;
+  STATE.faqOpen[k] = !STATE.faqOpen[k];
+  const btn = document.getElementById(`fqb_${key}_${i}`);
+  const body = document.getElementById(`fa_${key}_${i}`);
+  if (btn && body) {
+    if (STATE.faqOpen[k]) { body.style.maxHeight = '300px'; btn.classList.add('open'); }
+    else { body.style.maxHeight = '0'; btn.classList.remove('open'); }
+  }
+}
+
+/* ============================================================
+   MAIN RENDER
+   ============================================================ */
+function render() {
+  renderSidebar();
+  renderTopbar();
+  const c = document.getElementById("content");
+  if (STATE.route==='home') c.innerHTML = renderHome();
+  else c.innerHTML = renderSection();
+}
+
+document.addEventListener("DOMContentLoaded", () => { go("home"); });
+</script>
+</body>
+</html>
